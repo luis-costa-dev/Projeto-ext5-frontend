@@ -1,0 +1,203 @@
+.encaminhamento-container {
+  max-width: 800px;
+  margin: 56px auto;
+  padding: 56px 32px;
+}
+
+.encaminhamento-container h2 {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 0.875rem;
+  margin-top: 6px;
+  margin-bottom: 0;
+  display: block;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.encaminhamento-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 100%;
+  width: 100%;
+  background: var(--surface);
+  padding: 56px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.encaminhamento-form h1,
+.encaminhamento-form h2 {
+  margin-bottom: 32px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.encaminhamento-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+  gap: 0;
+}
+
+.encaminhamento-form input,
+.encaminhamento-form select,
+.encaminhamento-form textarea {
+  margin-top: 10px;
+  padding: 15px 20px;
+  border: 2px solid rgba(79,172,254,0.3);
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.encaminhamento-form select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 12px;
+  padding-right: 40px;
+}
+
+.encaminhamento-form input:focus,
+.encaminhamento-form select:focus,
+.encaminhamento-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(79,172,254,0.2);
+  background: rgba(10,14,39,0.7);
+}
+
+.encaminhamento-form input:hover:not(:disabled):not(:focus),
+.encaminhamento-form select:hover:not(:disabled):not(:focus),
+.encaminhamento-form textarea:hover:not(:disabled):not(:focus) {
+  border-color: rgba(79,172,254,0.5);
+}
+
+.encaminhamento-form input:invalid:not(:placeholder-shown),
+.encaminhamento-form select:invalid:not(:placeholder-shown),
+.encaminhamento-form textarea:invalid:not(:placeholder-shown) {
+  border-color: var(--danger);
+}
+
+.encaminhamento-form input:disabled,
+.encaminhamento-form select:disabled,
+.encaminhamento-form textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.encaminhamento-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.encaminhamento-form button {
+  margin-top: 36px;
+  padding: 15px 36px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(79,172,254,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all var(--transition-fast);
+}
+
+.encaminhamento-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79,172,254,0.4);
+}
+
+.encaminhamento-form button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px rgba(79,172,254,0.3);
+}
+
+.encaminhamento-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.encaminhamento-form button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width:992px){
+  .encaminhamento-container {
+    padding: 48px 28px;
+    margin: 48px auto;
+  }
+  
+  .encaminhamento-container h2 {
+    margin-bottom: 36px;
+  }
+  
+  .encaminhamento-form {
+    padding: 48px 36px;
+    gap: 28px;
+  }
+}
+
+@media (max-width:768px) {
+  .encaminhamento-container {
+    padding: 24px 16px;
+    margin: 24px auto;
+  }
+  
+  .encaminhamento-form {
+    padding: 28px 20px;
+  }
+  
+  .encaminhamento-form h1,
+  .encaminhamento-form h2 {
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+  }
+  
+  .encaminhamento-form input,
+  .encaminhamento-form select,
+  .encaminhamento-form textarea {
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width:480px){
+  .encaminhamento-container {
+    padding: 16px;
+    margin: 16px auto;
+  }
+  
+  .encaminhamento-form {
+    padding: 24px 16px;
+  }
+  
+  .encaminhamento-form button {
+    width: 100%;
+    padding: 12px 24px;
+  }
+}
