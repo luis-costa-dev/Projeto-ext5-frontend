@@ -142,17 +142,18 @@ export const register = createAsyncThunk(
   "auth/register",
   async ({ email, name, password }, { rejectWithValue }) => {
     try {
-      // Verificar se usuário já existe (verifica backend)
+      // Verificar se usuário já existe (verifica backend usando endpoint específico)
       const checkResponse = await fetch(
-        `http://localhost:3000/api/users?email=${encodeURIComponent(email)}`,
+        `http://localhost:3000/api/users/email/${encodeURIComponent(email)}`,
       );
 
+      // Se backend retornar 200 -> usuário existe
       if (checkResponse.ok) {
-        const existingUsers = await checkResponse.json();
-        if (existingUsers.length > 0) {
-          throw new Error("Email já cadastrado");
-        }
+        throw new Error("Email já cadastrado");
       }
+
+      // Se backend retornar 404 -> usuário não existe e podemos prosseguir
+      // Para outros códigos (500, etc.) vamos prosseguir para o fallback de criação
 
       // Criar novo usuário via backend real (irá ficar pending/approved=false)
       const newUser = {
